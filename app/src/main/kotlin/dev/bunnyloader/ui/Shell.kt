@@ -456,13 +456,36 @@ class Shell(context: Context) {
 
     var importProgress by mutableStateOf<Float?>(null)
         private set
+    // here, not in PacotesTab: survives a tab switch while the card is minimized
+    var importNotice by mutableStateOf<Pair<String, Boolean>?>(null)
+
+    var importTitle by mutableStateOf<String?>(null)
+        private set
+    var importIcon by mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
+        private set
+    var importMinimized by mutableStateOf(false)
+
+    // Sem isso o card reseta entre arquivos da cadeia.
+    var importChainActive = false
+
+    fun resetImportCard() {
+        if (importChainActive) return
+        importMinimized = false
+        importTitle = null
+        importIcon = null
+    }
 
     var pendingUpdate by mutableStateOf<ModRepository.StagedPackage?>(null)
         private set
     private var pendingResult: ((Result<ModManifest>) -> Unit)? = null
 
     fun importPackage(uri: Uri, onResult: (Result<ModManifest>) -> Unit) {
-        if (importProgress != null || pendingUpdate != null) return
+        if (importProgress != null || pendingUpdate != null) {
+            onResult(Result.failure(IllegalStateException(tr("ImportBusy"))))
+            return
+        }
+        importTitle = displayName(sourceContext, uri)
+        importIcon = null
         importProgress = 0f
         scope.launch {
             var shown = -1
@@ -480,6 +503,7 @@ class Shell(context: Context) {
             staged.fold(
                 onSuccess = { pkg ->
                     if (pkg.installed != null) {
+                        importMinimized = false
                         importProgress = null
                         pendingResult = onResult
                         pendingUpdate = pkg
@@ -495,20 +519,32 @@ class Shell(context: Context) {
         }
     }
 
-    fun importPackages(uris: List<Uri>, onDone: (Int, Int, Int) -> Unit) {
-        if (uris.isEmpty()) return
+    fun importPackages(uris: List<Uri>, onDone: (Int, Int, List<String>) -> Unit) {
+        if (uris.isEmpty()) {
+            onDone(0, 0, emptyList())
+            return
+        }
+        importChainActive = true
         var installed = 0
-        var failed = 0
         var cancelled = 0
+        val failures = mutableListOf<String>()
         fun next(index: Int) {
             if (index >= uris.size) {
-                onDone(installed, failed, cancelled)
+                importChainActive = false
+                resetImportCard()
+                onDone(installed, cancelled, failures)
                 return
             }
             importPackage(uris[index]) { result ->
                 result.fold(
                     onSuccess = { installed++ },
-                    onFailure = { if (it is ImportCancelled) cancelled++ else failed++ },
+                    onFailure = {
+                        if (it is ImportCancelled) cancelled++
+                        else failures += listOfNotNull(
+                            displayName(sourceContext, uris[index]),
+                            it.message?.takeIf(String::isNotBlank),
+                        ).joinToString(": ")
+                    },
                 )
                 next(index + 1)
             }
