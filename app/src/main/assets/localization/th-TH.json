@@ -441,5 +441,8 @@
   "Author": "ผู้สร้าง",
   "CompilingMod": "กำลังคอมไพล์ %1$s...",
   "CompileFailed": "คอมไพล์ม็อดไม่สำเร็จ",
-  "OpenGameAnyway": "เปิดต่อไป"
+  "OpenGameAnyway": "เปิดต่อไป",
+  "SelectAllPackages": "เลือกทั้งหมด",
+  "ClearPackageSelection": "ล้างการเลือก",
+  "DragSelectHint": "กดค้างแล้วลากผ่านแพ็กเกจเพื่อเลือก"
 }

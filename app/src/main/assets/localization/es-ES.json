@@ -441,5 +441,8 @@
   "Author": "Autor",
   "CompilingMod": "Compilando %1$s...",
   "CompileFailed": "El mod no se compiló",
-  "OpenGameAnyway": "Abrir de todos modos"
+  "OpenGameAnyway": "Abrir de todos modos",
+  "SelectAllPackages": "Seleccionar todo",
+  "ClearPackageSelection": "Borrar selección",
+  "DragSelectHint": "Mantén pulsado y arrastra para seleccionar paquetes."
 }

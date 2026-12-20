@@ -441,5 +441,8 @@
   "Author": "Автор",
   "CompilingMod": "Компиляция %1$s...",
   "CompileFailed": "Мод не скомпилирован",
-  "OpenGameAnyway": "Всё равно открыть"
+  "OpenGameAnyway": "Всё равно открыть",
+  "SelectAllPackages": "Выбрать всё",
+  "ClearPackageSelection": "Снять выбор",
+  "DragSelectHint": "Удерживайте и ведите по пакетам для выбора."
 }

@@ -441,5 +441,8 @@
   "Author": "作者",
   "CompilingMod": "正在编译 %1$s...",
   "CompileFailed": "模组编译失败",
-  "OpenGameAnyway": "仍然打开"
+  "OpenGameAnyway": "仍然打开",
+  "SelectAllPackages": "全选",
+  "ClearPackageSelection": "清除选择",
+  "DragSelectHint": "长按并拖动以选择多个包。"
 }

@@ -441,5 +441,8 @@
   "Author": "Tác giả",
   "CompilingMod": "Đang biên dịch %1$s...",
   "CompileFailed": "Không biên dịch được mod",
-  "OpenGameAnyway": "Vẫn mở"
+  "OpenGameAnyway": "Vẫn mở",
+  "SelectAllPackages": "Chọn tất cả",
+  "ClearPackageSelection": "Bỏ chọn",
+  "DragSelectHint": "Nhấn giữ và kéo qua các gói để chọn."
 }

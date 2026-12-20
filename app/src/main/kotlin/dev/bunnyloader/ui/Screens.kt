@@ -554,8 +554,11 @@ fun PacotesTab(shell: Shell, onOpen: (String) -> Unit) {
                 Modifier.weight(1f), fontSize = Ts.Body,
             )
             if (selecting) {
-                PixelText(tr("SelectedCount", selected.size), size = Ts.Body, color = Bl.TextFaint,
-                    modifier = Modifier.align(Alignment.CenterVertically))
+                val visible = remember(packages) { packages.map { it.uid }.toSet() }
+                val all = visible.isNotEmpty() && selected.containsAll(visible)
+                PixelButton(tr(if (all) "ClearPackageSelection" else "SelectAllPackages"), {
+                    selected = if (all) selected - visible else selected + visible
+                }, Modifier.weight(1.5f), fontSize = Ts.Small)
             }
         }
         if (confirmDelete) {
@@ -606,16 +609,19 @@ fun PacotesTab(shell: Shell, onOpen: (String) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 PixelButton(tr("EnableSelected"), {
+                    if (selected.isEmpty()) return@PixelButton
                     shell.setEnabledMany(selected, true); selected = emptySet(); selecting = false
                 }, Modifier.weight(1f), fontSize = Ts.Body)
                 PixelButton(tr("DisableSelected"), {
+                    if (selected.isEmpty()) return@PixelButton
                     shell.setEnabledMany(selected, false); selected = emptySet(); selecting = false
                 }, Modifier.weight(1f), fontSize = Ts.Body)
-                PixelButton(tr("Remove"), { confirmDelete = true },
+                PixelButton(tr("Remove"), { if (selected.isNotEmpty()) confirmDelete = true },
                     Modifier.weight(1f), fontSize = Ts.Body)
             }
         }
-        PixelText(if (manualOrder) tr("ReorderHint")
+        PixelText(if (selecting) tr("SelectedCount", selected.size) + " · " + tr("DragSelectHint")
+                  else if (manualOrder) tr("ReorderHint")
                   else tr("ClearSearchToReorder"), size = Ts.Small, color = Bl.TextFaint,
             modifier = Modifier.padding(start = EdgePad, end = EdgePad, top = 8.dp))
 
@@ -624,6 +630,8 @@ fun PacotesTab(shell: Shell, onOpen: (String) -> Unit) {
             uids = remember(packages) { packages.map { it.uid } },
             enabledUids = shell.enabled,
             reorderEnabled = manualOrder && !selecting,
+            selection = if (selecting) selected else null,
+            onSelection = { selected = it },
             onDrop = shell::moveModTo,
             animateMoves = animateMoves && shell.removing.isEmpty(),
             raisedUid = movedUid,
@@ -641,7 +649,7 @@ fun PacotesTab(shell: Shell, onOpen: (String) -> Unit) {
                         selected = if (e.uid in selected) selected - e.uid else selected + e.uid
                     } else onOpen(e.uid)
                 }
-            }, Modifier.then(if (selecting && e.uid in selected) Modifier.tremble(e.uid) else Modifier),
+            }, Modifier,
                 fill = fill, besideIcon = if (selecting) ({
                 SelectCheckbox(e.uid in selected)
             }) else if (manualOrder) ({
@@ -651,7 +659,7 @@ fun PacotesTab(shell: Shell, onOpen: (String) -> Unit) {
                     { if (!preview) { animateNextMove(e.uid); shell.moveModTo(e.uid, packages[index - 1].uid) } },
                     { if (!preview) { animateNextMove(e.uid); shell.moveModTo(e.uid, packages[index + 1].uid) } })
             }) else null) {
-                SwitchSprite(e.uid in shell.enabled) {
+                if (!selecting) SwitchSprite(e.uid in shell.enabled) {
                     if (!preview) {
                         if (state.anchoredAt(e.uid)) {
                             state.requestScrollToItem(state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset)
