@@ -447,9 +447,9 @@
   "SaveWorking": "Đang chuyển bản lưu…",
   "SaveZipHint": "Bạn cũng có thể nhập ZIP. Tệp ZIP của nhân vật có cả bản đồ.",
   "FromTerraria": "Nhập từ Terraria",
-  "TerrariaFolderHint": "Mở menu bên, chọn Terraria rồi chọn Dùng thư mục này. BL ghi nhớ quyền đọc và sao chép thế giới, nhân vật và bản đồ mà vẫn giữ nguyên bản gốc.",
+  "TerrariaFolderHint": "Mở Terraria ở thanh bên, vào Players hoặc Worlds và chọn Dùng thư mục này. Lặp lại cho thư mục kia. Bản gốc được giữ nguyên.",
   "TerrariaVersionHint": "Nếu không thấy Terraria, hãy mở trò chơi một lần. Bản lưu từ phiên bản mới hơn có thể không mở được.",
-  "TerrariaEmpty": "Không có bản lưu. Chọn thư mục chính của Terraria chứa Players hoặc Worlds.",
+  "TerrariaEmpty": "Không có bản lưu trong thư mục này.",
   "TerrariaResult": "Đã chép %1$s · Đã có %2$s · Lỗi %3$s",
   "TerrariaDisconnect": "Quên thư mục Terraria"
 }

@@ -447,9 +447,9 @@
   "SaveWorking": "Transferring save…",
   "SaveZipHint": "You can also import a ZIP. Character exports include their maps.",
   "FromTerraria": "Import from Terraria",
-  "TerrariaFolderHint": "Open the side menu, choose Terraria, then Use this folder. Bunny Loader remembers read access and copies worlds, characters and maps. Originals stay untouched.",
+  "TerrariaFolderHint": "Open Terraria in the sidebar, enter Players or Worlds and tap Use this folder. Repeat for the other folder. Originals stay untouched.",
   "TerrariaVersionHint": "If Terraria is missing, open it once first. Saves made in a newer version may not load here.",
-  "TerrariaEmpty": "No saves found. Choose the top Terraria folder containing Players or Worlds.",
+  "TerrariaEmpty": "No saves found in this folder.",
   "TerrariaResult": "Copied %1$s · Already here %2$s · Failed %3$s",
   "TerrariaDisconnect": "Forget Terraria folder"
 }
